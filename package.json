@@ -1,6 +1,6 @@
 {
   "name": "ai-model-shutdown-check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find AI model IDs in your code that are shut down or scheduled to shut down (OpenAI, Claude, Gemini, Vertex AI).",
   "bin": { "ai-model-shutdown-check": "check.js" },
   "files": ["check.js", "models.json"],
