@@ -1,0 +1,29 @@
+name: "AI model shutdown check"
+description: "Warns when your code uses an OpenAI, Claude, Gemini or Vertex AI model that is shut down or scheduled to shut down."
+author: "Abheesht Tripathi"
+branding:
+  icon: "clock"
+  color: "red"
+inputs:
+  path:
+    description: "Folders or files to scan (space separated)"
+    default: "."
+  fail-within-days:
+    description: "Fail the job if a model found shuts down within this many days (or already has). -1 = never fail, only warn"
+    default: "-1"
+  include-docs:
+    description: "Also scan Markdown files (true/false)"
+    default: "false"
+runs:
+  using: "composite"
+  steps:
+    - name: Check AI model shutdown dates
+      shell: bash
+      env:
+        MSC_PATH: ${{ inputs.path }}
+        MSC_FAIL: ${{ inputs.fail-within-days }}
+        MSC_DOCS: ${{ inputs.include-docs }}
+      run: |
+        EXTRA=""
+        if [ "$MSC_DOCS" = "true" ]; then EXTRA="--include-docs"; fi
+        node "${{ github.action_path }}/check.js" $MSC_PATH --fail-within-days "$MSC_FAIL" $EXTRA
