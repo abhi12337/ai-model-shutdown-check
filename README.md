@@ -41,6 +41,7 @@ Findings show as annotations on the files and lines in your PR, plus a table in 
 Needs Node 18+.
 
 ```bash
+npx -y https://aireviewready.in/tools/model-check.tgz          # scan the current folder (same package, from aireviewready.in)
 npx github:abhi12337/ai-model-shutdown-check            # scan the current folder
 npx github:abhi12337/ai-model-shutdown-check src --fail-within-days 30
 npx github:abhi12337/ai-model-shutdown-check --json     # machine-readable output

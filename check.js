@@ -91,10 +91,11 @@ function main() {
   if (o.json) {
     console.log(JSON.stringify({ checked: DATA.checked, findings: hits.map(h => ({ file: h.file, line: h.line, id: h.m.id, platform: h.m.platform, shutdown: h.m.shutdown, days: h.days, replacement: h.m.replacement, source: h.m.source })) }, null, 1));
   } else if (!hits.length) {
-    console.log(`ai-model-shutdown-check: no shut-down or scheduled-to-shut-down model IDs found in ${files.length} files (data checked ${DATA.checked}).`);
+    console.log(`AI Review Ready model shutdown check: no shut-down or scheduled-to-shut-down model IDs found in ${files.length} files (data checked ${DATA.checked}).`);
   } else {
+    if (!gh) console.log(`AI Review Ready model shutdown check (aireviewready.in): data checked ${DATA.checked}\n`);
     for (const h of hits) {
-      if (gh) console.log(`::${h.days <= 30 ? "error" : "warning"} file=${h.file},line=${h.line},title=AI model shutdown::${say(h)}`);
+      if (gh) console.log(`::${h.days <= 30 ? "error" : "warning"} file=${h.file},line=${h.line},title=AI model shutdown (AI Review Ready)::${say(h)}`);
       else console.log(`${h.file}:${h.line}  ${say(h)}`);
     }
     console.log(`\n${hits.length} finding(s) in ${files.length} files. Dates from the vendors' deprecation pages (checked ${DATA.checked}; OpenAI January 2027 rows re-checked 2026-12-11); the vendor's page wins if it changes.`);
@@ -102,7 +103,7 @@ function main() {
   }
   if (gh && process.env.GITHUB_STEP_SUMMARY && hits.length) {
     const rows = hits.map(h => `| \`${h.m.id}\` | ${h.m.platform} | ${h.m.shutdown} | ${h.days < 0 ? "date passed" : dd(h.days)} | ${h.m.replacement || ""} | \`${h.file}:${h.line}\` |`);
-    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### AI model shutdown check\n\n| Model | Platform | Shutdown | Time left | Replacement | Where |\n|---|---|---|---|---|---|\n${rows.join("\n")}\n\nDates from the vendors' deprecation pages, via the [AI Review Ready retirement calendar](${SITE}/models/retirement-calendar/?s=msc).\n`);
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### AI model shutdown check (AI Review Ready)\n\n| Model | Platform | Shutdown | Time left | Replacement | Where |\n|---|---|---|---|---|---|\n${rows.join("\n")}\n\nDates from the vendors' deprecation pages, via the [AI Review Ready retirement calendar](${SITE}/models/retirement-calendar/?s=msc).\n`);
   }
   if (o.failWithinDays >= 0 && hits.some(h => h.days <= o.failWithinDays)) return 1;
   return 0;
