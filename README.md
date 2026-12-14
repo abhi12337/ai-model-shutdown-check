@@ -2,6 +2,8 @@
 
 Find AI model IDs in your code that are shut down or scheduled to shut down, before your app breaks.
 
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-AI%20model%20shutdown%20check-blue?logo=github)](https://github.com/marketplace/actions/ai-model-shutdown-check) · Prices and dates as JSON/CSV: [ai-model-prices](https://github.com/abhi12337/ai-model-prices)
+
 **Next big date: 14 Jan 2027.** OpenAI shuts down the API snapshots `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20`, `gpt-4o-mini-2024-07-18`, `gpt-4.1-2025-04-14` and `gpt-4.1-mini-2025-04-14` (replacement: `gpt-6-luna`). `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` go on 6 Jan; realtime and audio models on 20 Jan. Source: [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations).
 
 ```
