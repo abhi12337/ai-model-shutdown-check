@@ -38,6 +38,23 @@ Findings show as annotations on the files and lines in your PR, plus a table in 
 | `fail-within-days` | `-1` | Fail if a model found shuts down within this many days (or its date has passed). `-1` = never fail |
 | `include-docs` | `false` | Also scan Markdown files |
 
+## For AI coding agents (MCP server)
+
+Let Claude Code, Codex, Cursor or VS Code check a model ID **before** it writes it. Free remote MCP server, no API key, nothing stored:
+
+```bash
+claude mcp add --transport http --scope user aireviewready-models https://aireviewready.in/mcp
+```
+
+Codex (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.aireviewready-models]
+url = "https://aireviewready.in/mcp"
+```
+
+Tools: `check_model`, `scan_code`, `list_retiring`. Setup for other clients: https://aireviewready.in/agents/ · Listed in the official MCP Registry as `in.aireviewready/models`.
+
 ## Command line
 
 Needs Node 18+.
