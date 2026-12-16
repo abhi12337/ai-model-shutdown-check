@@ -1,0 +1,14 @@
+{
+  "name": "aireviewready",
+  "description": "AI Review Ready plugins: catch shut-down and retiring AI model IDs before your agent ships them.",
+  "owner": {
+    "name": "abhi12337"
+  },
+  "plugins": [
+    {
+      "name": "ai-model-shutdown-check",
+      "source": "./",
+      "description": "Checks OpenAI, Claude and Gemini model IDs for shutdowns before Claude writes them"
+    }
+  ]
+}

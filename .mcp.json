@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aireviewready-models": {
+      "type": "http",
+      "url": "https://aireviewready.in/mcp"
+    }
+  }
+}

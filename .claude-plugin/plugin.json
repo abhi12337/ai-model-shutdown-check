@@ -1,0 +1,21 @@
+{
+  "name": "ai-model-shutdown-check",
+  "version": "0.1.0",
+  "displayName": "AI model shutdown check",
+  "description": "Before Claude writes or changes an OpenAI, Claude or Gemini model ID, check if it is shut down or retiring (official dates, replacements, sources). Remote MCP server by AI Review Ready.",
+  "author": {
+    "name": "abhi12337"
+  },
+  "homepage": "https://aireviewready.in/agents/",
+  "repository": "https://github.com/abhi12337/ai-model-shutdown-check",
+  "license": "MIT",
+  "keywords": [
+    "model deprecation",
+    "openai",
+    "claude",
+    "gemini",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://aireviewready.in/privacy/",
+  "icon": ".claude-plugin/icon.png"
+}

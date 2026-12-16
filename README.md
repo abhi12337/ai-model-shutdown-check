@@ -40,6 +40,20 @@ Findings show as annotations on the files and lines in your PR, plus a table in 
 
 ## For AI coding agents (MCP server)
 
+**Claude Code plugin** (MCP server + a skill that tells Claude when to check), in a Claude Code session:
+
+```text
+/plugin install ai-model-shutdown-check --marketplace abhi12337/ai-model-shutdown-check
+```
+
+On older Claude Code versions: `/plugin marketplace add abhi12337/ai-model-shutdown-check`, then `/plugin install ai-model-shutdown-check@aireviewready`.
+
+**Codex and other agents that read `.agents/skills`:** copy [`.agents/skills/check-model-ids`](.agents/skills/check-model-ids/SKILL.md) into your repo's `.agents/skills/` (or `~/.agents/skills/`) and add the MCP server below.
+
+Data note: only the model ID or file text your agent sends is processed at aireviewready.in; nothing is stored ([privacy](https://aireviewready.in/privacy/)).
+
+**Or add only the MCP server:**
+
 Let Claude Code, Codex, Cursor or VS Code check a model ID **before** it writes it. Free remote MCP server, no API key, nothing stored:
 
 ```bash
